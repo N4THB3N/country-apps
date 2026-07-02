@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { SearchInput } from "../../components/search-input/search-input";
 import { CountryList } from "../../components/country-list/country-list";
+import { Country } from '../../interfaces/rest-countries';
 
 @Component({
   selector: 'app-by-country-page',
@@ -9,4 +10,6 @@ import { CountryList } from "../../components/country-list/country-list";
   styleUrl: './by-country-page.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ByCountryPage {}
+export class ByCountryPage {
+  countries = input.required<Country>();
+}

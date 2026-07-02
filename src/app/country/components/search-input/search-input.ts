@@ -10,7 +10,8 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
 export class SearchInput {
   placeholder = input('Buscar');
   value = output<string>();
-  onSearch(value:string){
 
+  onSearch(value: string) {
+    this.value.emit(value);
   }
 }

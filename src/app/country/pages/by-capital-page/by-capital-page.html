@@ -1,2 +1,4 @@
-<country-search-input placeholder="Buscar por capital de mi país"></country-search-input>
-<app-country-list></app-country-list>
+<country-search-input placeholder="Buscar por capital de mi país"
+    (value)="onSearch($event)">
+</country-search-input>
+<app-country-list [countries]="countries()"></app-country-list>
