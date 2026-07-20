@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, input, output, signal } from '@angular/core';
 
 @Component({
   selector: 'country-search-input',
@@ -10,8 +10,17 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
 export class SearchInput {
   placeholder = input('Buscar');
   value = output<string>();
+  debounceTime = input(300);
 
-  onSearch(value: string) {
-    this.value.emit(value);
-  }
+  inputValue = signal<string>('');
+
+  debounceEffect = effect((onCleanup) => {
+    const value = this.inputValue();
+
+    const timeout = setTimeout(() => {
+      this.value.emit(value);
+    }, this.debounceTime());
+
+    onCleanup(() => clearTimeout(timeout));
+  });
 }
