@@ -19,7 +19,7 @@
             <img [src]="country.flag.url_svg" [alt]="country.names.common + ' flag'" class="w-10">
           </td>
           <td>{{country.names.translations['spa'].official}}</td>
-          <td>{{country.capitals[0].name}}</td>
+          <td>{{country.capitals[0]?.name}}</td>
           <td>
             <span class="badge badge-secondary">
                 {{country.population | number}}
