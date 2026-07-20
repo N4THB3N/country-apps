@@ -1,0 +1,44 @@
+<section class="mx-10">
+  <h1 class="text-3xl">{{country().names.common}}</h1>
+
+</section>
+
+<section class="stats shadow w-full mt-10">
+  <div class="stat place-items-center">
+    <div class="stat-title">Población</div>
+    <div class="stat-value">{{country().population | number}}</div>
+    <div class="stat-desc">Desde {{currentYear()}}</div>
+  </div>
+
+  <div class="stat place-items-center">
+    <div class="stat-title">Nombre</div>
+    <div class="stat-value text-primary">{{country().names.common}}</div>
+    <div class="stat-desc text-primary">{{country().region}}</div>
+  </div>
+
+  <div class="stat place-items-center">
+    <div class="stat-title">Sub Región</div>
+    <div class="stat-value">{{country().subregion}}</div>
+    <div class="stat-desc">{{country().region}}</div>
+  </div>
+
+  <div class="stat place-items-center">
+    <div class="stat-title">Bandera</div>
+    <div class="stat-value">
+      <img [alt]="country().names.common" [src]="country().flag.url_svg" class="w-16 h-16" />
+    </div>
+    <div class="stat-desc">{{country().region}}</div>
+  </div>
+</section>
+
+<section class="diff aspect-16/9" tabindex="0">
+  <div class="diff-item-1" role="img" tabindex="0">
+    <img class="blur brightness-50" [alt]="country().names.common" [src]="country().flag.url_svg" />
+  </div>
+  <div class="diff-item-2" role="img">
+    <img
+      [alt]="country().names.common"
+      [src]="country().flag.url_svg" />
+  </div>
+  <div class="diff-resizer"></div>
+</section>

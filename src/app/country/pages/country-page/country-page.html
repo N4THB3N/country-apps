@@ -1,1 +1,15 @@
-<p>country-page works!</p>,
+@if(countryResource.hasValue() === false){
+  <section class="flex flex-col items-center justify-center mt-10">
+    <app-not-found></app-not-found>
+  </section>
+}
+
+<!--  -->
+@if(countryResource.isLoading()){
+  <h1 class="text-3xl">Cargando...</h1>
+}
+
+@if(countryResource.hasValue()){
+  <country-information [country]="countryResource.value()!"></country-information>
+}
+

@@ -18,13 +18,44 @@
           <td>
             <img [src]="country.flag.url_svg" [alt]="country.names.common + ' flag'" class="w-10">
           </td>
-          <td>{{country.names.common}}</td>
+          <td>{{country.names.translations['spa'].official}}</td>
           <td>{{country.capitals[0].name}}</td>
-          <td>{{country.population}}</td>
-          <td><a class="link-primary cursor-pointer">Más información</a></td>
+          <td>
+            <span class="badge badge-secondary">
+                {{country.population | number}}
+            </span>
+          </td>
+          <td><a [routerLink]="['/country/by', country.codes.alpha_2]"
+                  class="link-primary cursor-pointer">
+                Más información</a></td>
         </tr>
         }
 
+        @if(errorMessage()){
+          <tr>
+            <td colspan="8" class="text-center">
+              {{errorMessage()}}
+            </td>
+          </tr>
+        }
+
+        <!--  -->
+        @if(countries().length === 0 && !isLoading()){
+          <tr>
+            <td colspan="8" class="text-center">
+              No se encontraron resultados para la búsqueda.
+            </td>
+          </tr>
+        }
+
+        <!--  -->
+        @if(isLoading()){
+          <tr>
+            <td colspan="8" class="text-center">
+              Buscando países...
+            </td>
+          </tr>
+        }
 
     </tbody>
   </table>
